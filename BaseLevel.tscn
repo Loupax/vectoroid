@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://u7ryudfee58d"]
+
+[ext_resource type="Texture2D" uid="uid://l1xlkn1nfa37" path="res://border.png" id="1_lvb7b"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gbfbk"]
+bounce = 0.55
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gbfbk"]
+size = Vector2(411, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ioo17"]
+size = Vector2(197, 1648)
+
+[node name="Floor" type="StaticBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_gbfbk")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_lvb7b")
+
+[node name="Floor" type="CollisionShape2D" parent="."]
+position = Vector2(-4.5, 399)
+shape = SubResource("RectangleShape2D_gbfbk")
+
+[node name="WallL" type="CollisionShape2D" parent="."]
+position = Vector2(-285, -422)
+shape = SubResource("RectangleShape2D_ioo17")
+
+[node name="WallR" type="CollisionShape2D" parent="."]
+position = Vector2(285.5, -422)
+shape = SubResource("RectangleShape2D_ioo17")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(0, -1602)
+polygon = PackedVector2Array(-194, 425, -188, 52, -39, -27, 147, 4, 189, 184, 185, 453, 458, 439, 351, -82, -219, -124, -467, 439)

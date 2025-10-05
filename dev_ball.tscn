@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://chxv2hml037p5"]
+
+[ext_resource type="Script" uid="uid://cpqsacyxdcfeh" path="res://dev_ball.gd" id="1_fpv2i"]
+[ext_resource type="Texture2D" uid="uid://dd2xq1xxr3cgo" path="res://ball.png" id="2_omr10"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_tlwt5"]
+friction = 0.4
+bounce = 0.2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f3sb7"]
+radius = 45.0
+
+[node name="DevBall" type="RigidBody2D" groups=["player"]]
+mass = 100.0
+physics_material_override = SubResource("PhysicsMaterial_tlwt5")
+lock_rotation = true
+script = ExtResource("1_fpv2i")
+
+[node name="BallGraphic" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1, 1)
+texture = ExtResource("2_omr10")
+
+[node name="BallCollisionShape" type="CollisionShape2D" parent="."]
+position = Vector2(1, 1)
+shape = SubResource("CircleShape2D_f3sb7")

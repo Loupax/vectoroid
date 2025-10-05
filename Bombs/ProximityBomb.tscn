@@ -1,0 +1,69 @@
+[gd_scene load_steps=7 format=3 uid="uid://csqj13hk7jlr0"]
+
+[ext_resource type="Script" uid="uid://ckb536eol2or3" path="res://Bombs/proximity_bomb.gd" id="1_6i5de"]
+[ext_resource type="Texture2D" uid="uid://mt7h361t4da7" path="res://bullet-blu.png" id="2_5xqam"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ayd6b"]
+friction = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ayd6b"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4s4u5"]
+radius = 29.017237
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_a4im0"]
+lifetime_randomness = 0.13
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(0.2, 0.2, 0.2)
+emission_shape = 1
+emission_sphere_radius = 5.0
+spread = 180.0
+initial_velocity_min = 150.0
+initial_velocity_max = 300.0
+radial_velocity_min = 9.999977
+radial_velocity_max = 49.999977
+gravity = Vector3(0, 98, 0)
+linear_accel_min = -200.0
+linear_accel_max = -200.0
+scale_min = 0.099999994
+scale_max = 0.5
+color = Color(0.7491843, 0.36911276, 7.70092e-07, 1)
+
+[node name="ProximityBomb" type="RigidBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_ayd6b")
+script = ExtResource("1_6i5de")
+
+[node name="BulletBlu" type="Sprite2D" parent="."]
+texture = ExtResource("2_5xqam")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-5, 0)
+rotation = 1.5707964
+shape = SubResource("CircleShape2D_ayd6b")
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(-5, 0)
+shape = SubResource("CircleShape2D_4s4u5")
+
+[node name="ExplosionTimer" type="Timer" parent="."]
+wait_time = 10.0
+autostart = true
+
+[node name="Explosion" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 128
+texture = ExtResource("2_5xqam")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_a4im0")
+
+[node name="ExplosionRange" type="Area2D" parent="."]
+
+[node name="ExplosionShape" type="CollisionPolygon2D" parent="ExplosionRange"]
+polygon = PackedVector2Array(34, -79, 34, 95, -6, 29, -5, -29)
+
+[connection signal="finished" from="Explosion" to="." method="_on_explosion_finished"]
+[connection signal="body_entered" from="ExplosionRange" to="." method="_on_explosion_range_body_entered"]
